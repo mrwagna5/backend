@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual env
+venv/
+.env/
+challenge-venv/
+
+# Excel / data
+data/*.xlsx
