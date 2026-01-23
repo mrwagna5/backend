@@ -4,9 +4,9 @@ import logging
 from app.core.middleware.cors import setup_cors
 # models
 from app.models.api_response import HttpResponse
-from app.models.indicators import IndicatorsDGEG
+from app.models.dgeg_indicators import IndicatorsDGEG
 # services
-from app.services.excel_service import calculate_dgeg_indicators
+from app.services.dgeg.dgeg_excel_service import calculate_dgeg_indicators
 
 app = FastAPI()
 
