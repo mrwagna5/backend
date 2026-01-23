@@ -1,5 +1,7 @@
 from fastapi import FastAPI, HTTPException, status
 import logging
+# middleware
+from app.core.middleware.cors import setup_cors
 # models
 from app.models.api_response import HttpResponse
 from app.models.indicators import IndicatorsDGEG
@@ -7,6 +9,9 @@ from app.models.indicators import IndicatorsDGEG
 from app.services.excel_service import calculate_dgeg_indicators
 
 app = FastAPI()
+
+setup_cors(app)
+
 logger = logging.getLogger(__name__)
 
 @app.get(
