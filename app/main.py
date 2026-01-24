@@ -1,3 +1,4 @@
+import uvicorn
 from fastapi import FastAPI, HTTPException, status
 import logging
 # middleware
@@ -39,3 +40,6 @@ def get_indicators() -> HttpResponse[IndicatorsDGEG]:
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e)
         )
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
