@@ -29,3 +29,9 @@ uvicorn app.main:app --reload --port 8000
 ````
 
 4. Docs Swagger: http://localhost:8000/docs
+
+## Iniciar o projeto com Docker
+```bash
+docker build -t backend-image .
+docker run -d -p 8000:8000 backend-image
+````
