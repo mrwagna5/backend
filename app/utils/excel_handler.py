@@ -1,27 +1,22 @@
 import pandas as pd
-from typing import Set
+from pathlib import Path
 
-"""
-Validate excel structure
-"""
-def validate_excel(df: pd.DataFrame, required_columns: set):
-    missing: Set[str] = required_columns - set(df.columns)
-    if missing:
-        raise ValueError(f"Colunas obrigatórias ausentes: {', '.join(sorted(missing))}")
+class ExcelHandler:
 
-"""
-Load excel file
-"""
-def load_excel(file_path: str) -> pd.DataFrame:
-    try:
-        df = pd.read_excel(str(file_path), engine="openpyxl")
+    def __init__(self, engine: str = "openpyxl"):
+        self.engine = engine
 
-    except FileNotFoundError:
-        raise FileNotFoundError(f"Excel file not found at path: {file_path}")
-    except Exception as e:
-        raise RuntimeError(f"Error reading Excel file at {file_path}: {e}")
+    def read(self, file_path: str | Path, sheet_name: int | str = 0) -> pd.DataFrame:
+        try:
+            df = pd.read_excel(str(file_path), engine=self.engine, sheet_name=sheet_name)
 
-    if df.empty:
-        raise ValueError(f"The Excel file at {file_path} is empty.")
+        except FileNotFoundError:
+            raise FileNotFoundError(f"Excel file not found at path: {file_path}")
 
-    return df
+        except Exception as e:
+            raise RuntimeError(f"Error reading Excel file at {file_path}: {e}")
+
+        if df.empty:
+            raise ValueError(f"The Excel file at {file_path} is empty.")
+
+        return df

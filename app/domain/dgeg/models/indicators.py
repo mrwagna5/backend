@@ -1,18 +1,22 @@
-from pydantic import BaseModel
+from dataclasses import dataclass
 
-class YearEmission(BaseModel):
+@dataclass
+class YearEmission:
     year: int
     co2: float
 
-class CompanyConsumption(BaseModel):
+@dataclass
+class CompanyConsumption:
     company: str
     avg_consumption: float
 
-class TopCompanyEmission(BaseModel):
+@dataclass
+class TopCompanyEmission:
     company: str
     co2_emissions: float
 
-class IndicatorsDGEG(BaseModel):
+@dataclass
+class DGEGIndicators:
     emissions_by_year: list[YearEmission]
     avg_consumption_per_company: list[CompanyConsumption]
     top_companies_highest_emissions: list[TopCompanyEmission]
